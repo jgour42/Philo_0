@@ -24,10 +24,20 @@ typedef struct s_philo
 	int				time_die;
 	int				time_sleep;
 	int				eating;
-	pthread_mutex_t	fork;
 	pthread_t		thread;
-	struct s_philo	*tab;
 }				t_philo;
+
+typedef	struct s_fork
+{
+	pthread_mutex_t	fork;
+}				t_fork;
+
+
+typedef struct s_master
+{
+	t_philo	*tab_p;
+	t_fork	*tab_f;
+}				t_master;
 
 int	ft_atoi_philo(const char *str);
 
