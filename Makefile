@@ -13,7 +13,8 @@ NAME	= philo
 BONUS	= philo_bonus
 
 SRCS	= $(addprefix $(SRC_DIR)/, philo.c \
-				tools.c)
+				tools.c \
+				eating.c sleeping.c thinking.c)
 
 BONS	= $(addprefix $(BON_DIR)/, )
 
