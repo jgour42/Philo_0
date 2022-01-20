@@ -13,8 +13,9 @@ NAME	= philo
 BONUS	= philo_bonus
 
 SRCS	= $(addprefix $(SRC_DIR)/, philo.c \
-				tools.c \
-				eating.c sleeping.c thinking.c)
+				tools.c exit.c check.c \
+				eating.c sleeping.c thinking.c \
+				loop.c)
 
 BONS	= $(addprefix $(BON_DIR)/, )
 
@@ -87,5 +88,16 @@ fclean: clean
 	@ echo "$(RED)\n        *** Remove $(BONUS) ***\n$(NO_COLOR)"
 
 re: fclean all
+
+test: all
+	@ echo "\n\n\n\n\n\n\\n\n"
+	@ echo "$(YELLOW)\ntest 10 500 50 75 3\n$(NO_COLOR)"
+	@ valgrind --tool=helgrind -s ./philo 10 500 50 75 3
+
+un: all
+	@ echo "\n\n\n\n\n\n\\n\n"
+	@ echo "$(YELLOW)\ntest 1 500 50 75 2\n$(NO_COLOR)"
+
+	@ valgrind --tool=helgrind -s ./philo 1 500 50 75 2
 
 .PHONY: all clean bonus fclean re .c.o

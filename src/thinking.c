@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/19 09:24:53 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/19 11:00:39 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/20 15:21:21 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,6 @@
 
 void	ft_thinking(t_philo *philo)
 {
-
+	printf("timestamp_in_ms %d is thinking\n", philo->id);
+//	ft_eating(philo);
 }
