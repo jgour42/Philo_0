@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:18 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/20 15:21:31 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 18:25:06 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,8 @@ typedef struct s_philo
 //	pthread_mutex_t	*print;
 //	pthread_mutex_t	*eat_count;
 	//remplacer les pthread_mutex par :
-	pthread_mutex_t	aff;
-	pthread_mutex_t	eat_count;
+	pthread_mutex_t	*aff;
+	pthread_mutex_t	*eat_count;
 //	t_muted			muted;
 	pthread_t		thread;
 }				t_philo;
@@ -68,7 +68,7 @@ int	ft_atoi_philo(const char *str);
 int	ft_check_eat(t_master *m);
 void	ft_eating(t_philo *philo);
 void	ft_exit(t_master *m);
-void	ft_printf(t_philo *p, int i);
+void	ft_print_philo(t_philo *p, int i);
 void	ft_sleeping(t_philo *philo);
 void	ft_thinking(t_philo *philo);
 void	*ft_enter_thread(void *d);

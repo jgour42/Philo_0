@@ -91,8 +91,8 @@ re: fclean all
 
 test: all
 	@ echo "\n\n\n\n\n\n\\n\n"
-	@ echo "$(YELLOW)\ntest 10 500 50 75 3\n$(NO_COLOR)"
-	@ valgrind --tool=helgrind -s ./philo 10 500 50 75 3
+	@ echo "$(YELLOW)\ntest 10 500 100 75 3\n$(NO_COLOR)"
+	@ ./philo 10 500 1000 75 3
 
 un: all
 	@ echo "\n\n\n\n\n\n\\n\n"

@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 11:52:12 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/20 15:21:23 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 18:29:53 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,18 +18,26 @@ int	ft_check_eat(t_master *m)
 	int	count;
 
 	i = 0;
+	//printf("check_eat_1\n");
 	count = m->nb;
-	pthread_mutex_lock(m->muted.eat_count);
+	//printf("****-------***\nTEST\n**-------*****\n");
+	printf("\nmain   = %p\nthread = %p\n\n", &m->eat_count, m->tab_p[0].eat_count);
+
+	printf("MUTEX MAIN = %p\n\n\n*******\n\n", &m->eat_count);
+	
+	//pthread_mutex_lock(&m->eat_count);
 	while (i < m->nb)
 	{
+		printf("check_eat_3\n");
 		if (m->tab_p[i].nb_eat >= m->max_eat)
 			count--;
 		else
 			return (0);
 		i++;
 	}
-	pthread_mutex_unlock(m->muted.eat_count);
+	//pthread_mutex_unlock(&m->eat_count);
 	if (!count)
 		return (1);
+	//printf("check_eat_5\n");
 	return (0);
 }

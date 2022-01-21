@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:17 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/20 15:21:19 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 18:27:24 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,14 @@ int	ft_init_mutex(t_master *m)
 	if (pthread_mutex_init(&m->eat_count, NULL))
 		return (1);
 	printf("BRAVO\n\n");
+	i = 0;
 	while (i < m->nb)
 	{
-		m->tab_p[i].aff = m->aff;
-		m->tab_p[i].eat_count = m->eat_count;
+		m->tab_p[i].aff = &m->aff;
+		m->tab_p[i].eat_count = &m->eat_count;
 		i++;
 	}
+	printf("main = %p\nthread = %p\n", &m->aff, m->tab_p[0].aff);
 	return (0);
 }
 
@@ -100,15 +102,18 @@ int	main(int argc, char **argv)
 	}
 	i = 0;
 	ret = 0;
+printf("precreaton thread\n");
+printf("\nmain   = %p\nthread = %p\n\n", &master.aff, master.tab_p[0].aff);
 	while (i < master.nb)
 	{
 		ret = pthread_create(&master.tab_p[i].thread, NULL, ft_enter_thread, &master.tab_p[i]);
-//	printf("i = %d ret = %d\n", i, ret);
-//	printf("main p = %p\n", &master.tab_p[i]);
+ //	printf("i = %d ret = %d\n", i, ret);
+ //	printf("main p = %p\n", &master.tab_p[i]);
 		if (ret != 0)
 			ft_exit(&master);
 		i++;
 	}
+printf("subcreaton thread\n");
 /*	i = 0;
 	while (i < master.nb)
 	{
@@ -129,9 +134,11 @@ int	main(int argc, char **argv)
 		//}
 
 		//ft_check_alive
+
 		if (ft_check_eat(&master))
 			ft_exit(&master);
 		i++;
+		//printf("boucle main\n");
 	}
 	
 	//pthread_join(master.tab_p[i].thread, NULL);

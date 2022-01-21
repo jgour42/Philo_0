@@ -6,15 +6,17 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/10 11:18:49 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/20 15:21:25 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 18:21:16 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	ft_printf(t_philo *p, int i)
+void	ft_print_philo(t_philo *p, int i)
 {
-	pthread_mutex_lock(p->muted.print);
+	printf("print-0 %p\n", p->aff);
+	pthread_mutex_lock(p->aff);
+	//printf("print-0\n");
 	if (i == 0)
 		printf("timestamp_in_ms %d has taken a fork\n", p->id);
 	if (i == 1)
@@ -25,7 +27,8 @@ void	ft_printf(t_philo *p, int i)
 		printf("timestamp_in_ms %d is thinking\n", p->id);
 	if (i == 4)
 		printf("timestamp_in_ms %d died\n", p->id);
-	pthread_mutex_unlock(p->muted.print);
+	//printf("print-2\n");
+	pthread_mutex_unlock(p->aff);
 }
 
 int	ft_atoi_philo(const char *str)
