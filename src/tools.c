@@ -6,28 +6,35 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/10 11:18:49 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/21 18:59:07 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/25 18:24:20 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+long int    reset_time(void)
+{
+	t_time		time;
+	long int	tmp;
+
+	gettimeofday(&time.now, NULL);
+	tmp = ((time.now.tv_sec * 1000000 + time.now.tv_usec) / 1000);
+	return (tmp);
+}
+
 void	ft_print_philo(t_philo *p, int i)
 {
-//	printf("print-0 %p\n", p->aff);
 	pthread_mutex_lock(p->aff);
-	//printf("print-0\n");
 	if (i == 0)
-		printf("timestamp_in_ms %d has taken a fork\n", p->id);
+		printf("%2ld %d has taken a fork\n", (reset_time() - p->launch_time), p->id);
 	if (i == 1)
-		printf("timestamp_in_ms %d is eating\n", p->id);
+		printf("%2ld %d is eating\n", (reset_time() - p->launch_time), p->id);
 	if (i == 2)
-		printf("timestamp_in_ms %d is sleeping\n", p->id);
+		printf("%2ld %d is sleeping\n", (reset_time() - p->launch_time), p->id);
 	if (i == 3)
-		printf("timestamp_in_ms %d is thinking\n", p->id);
+		printf("%2ld %d is thinking\n", (reset_time() - p->launch_time), p->id);
 	if (i == 4)
-		printf("timestamp_in_ms %d died\n", p->id);
-	//printf("print-2\n");
+		printf("%2ld %d died\n", (reset_time() - p->launch_time), p->id);
 	pthread_mutex_unlock(p->aff);
 }
 

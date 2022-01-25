@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 14:48:07 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/20 15:21:26 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/25 18:21:50 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,20 @@ void	*ft_enter_thread(void *d)
 	t_philo	*p;
 
 	p = (t_philo *) d;
+	pthread_mutex_lock(p->start);
+	pthread_mutex_unlock(p->start);
+	p->launch_time = reset_time();
 	while (1)
 	{
+		if (ft_check_end(p))
+			return(0);
 		ft_eating(p);
-		ft_thinking(p);
+		if (ft_check_end(p))
+			return(0);
 		ft_sleeping(p);
+		if (ft_check_end(p))
+			return(0);
+		ft_thinking(p);
 	}
 	return (0);
 }
