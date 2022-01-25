@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:18 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/21 18:25:06 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 19:21:37 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,9 @@ typedef struct s_philo
 	int				nb_eat;
 	t_fork			*tab_f;
 //t_fork			tab[2];
-//	pthread_mutex_t	*print;
-//	pthread_mutex_t	*eat_count;
-	//remplacer les pthread_mutex par :
 	pthread_mutex_t	*aff;
 	pthread_mutex_t	*eat_count;
+	//remplacer les pthread_mutex par :
 //	t_muted			muted;
 	pthread_t		thread;
 }				t_philo;
@@ -58,8 +56,8 @@ typedef struct s_master
 	t_philo			*tab_p;
 	t_fork			*tab_f;
 //	pthread_mutex_t	*eat_count;
-	pthread_mutex_t	aff;
-	pthread_mutex_t	eat_count;
+//	pthread_mutex_t	aff;
+//	pthread_mutex_t	eat_count;
 	//remplacer les pthread_mutex par :
 	t_muted	muted;
 }				t_master;

@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/10 11:18:49 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/21 18:21:16 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 18:59:07 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_print_philo(t_philo *p, int i)
 {
-	printf("print-0 %p\n", p->aff);
+//	printf("print-0 %p\n", p->aff);
 	pthread_mutex_lock(p->aff);
 	//printf("print-0\n");
 	if (i == 0)

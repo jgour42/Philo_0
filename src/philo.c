@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:17 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/21 18:27:24 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/21 19:10:46 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ printf("\nmain   = %p\nthread = %p\n\n", &master.aff, master.tab_p[0].aff);
 			ft_exit(&master);
 		i++;
 	}
-printf("subcreaton thread\n");
+//printf("subcreaton thread\n");
 /*	i = 0;
 	while (i < master.nb)
 	{
@@ -145,7 +145,7 @@ printf("subcreaton thread\n");
 /*	start rout = quelle est la fonction ou demarre le thread?
 	arg = argument de la fonc start rout ?
 */
-	printf("end\n");
-	printf("sub free\n");
+//	printf("end\n");
+//	printf("sub free\n");
 	return (0);
 }
