@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 11:52:12 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/25 18:05:34 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/26 17:24:23 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,31 @@ int	ft_check_end(t_philo *p)
 	return (res);
 }
 
+int	ft_check_alive(t_master *m)
+{
+	int	i;
+	int res;
+
+	i = 0;
+	res = 0;
+	pthread_mutex_lock(&m->la_eat);
+	while (i < m->nb)
+	{
+		if (m->tab_p[i].last_eat)
+		{
+			if (ft_reset_time() - m->tab_p[i].last_eat> m->tab_p[i].time_die)
+			{
+				pthread_mutex_unlock(&m->la_eat);
+				ft_print_philo(&m->tab_p[i], 4);
+				ft_exit(m);
+			}
+		}
+		i++;
+	}
+	pthread_mutex_unlock(&m->la_eat);
+	return (0);
+}
+
 int	ft_check_eat(t_master *m)
 {
 	int	i;
@@ -31,27 +56,17 @@ int	ft_check_eat(t_master *m)
 
 	i = 0;
 	count = m->nb;
-	//printf("****-------***\nTEST\n**-------*****\n");
-	//printf("\nmain   = %p\nthread = %p\n\n", m->tab_p->eat_count, m->tab_p[0].eat_count);
-
-	//printf("MUTEX MAIN = %p\n\n\n*******\n\n", &m->eat_count);
-	
-	//return (ft_eating_mute(NULL, m));
 	pthread_mutex_lock(m->tab_p->eat_count);
-	while (i < m->nb)
+	while (i < m->nb && m->max_eat != -1)
 	{
-
-	//	printf("check_eat_3\n");
 		if (m->tab_p[i].nb_eat >= m->max_eat)
 			count--;
 		else
 			i = m->nb;
-			//return (0);
 		i++;
 	}
 	pthread_mutex_unlock(m->tab_p->eat_count);
 	if (!count)
 		ft_exit(m);
-	//printf("check_eat_5\n");
 	return (0);
 }

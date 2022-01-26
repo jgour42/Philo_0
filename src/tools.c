@@ -6,13 +6,18 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/10 11:18:49 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/25 18:24:20 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/26 17:44:23 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-long int    reset_time(void)
+long int	ft_actual_time(long int launch)
+{
+	return (ft_reset_time() - launch);
+}
+
+long int    ft_reset_time(void)
 {
 	t_time		time;
 	long int	tmp;
@@ -26,15 +31,15 @@ void	ft_print_philo(t_philo *p, int i)
 {
 	pthread_mutex_lock(p->aff);
 	if (i == 0)
-		printf("%2ld %d has taken a fork\n", (reset_time() - p->launch_time), p->id);
+		printf("%ld %d has taken a fork\n", ft_actual_time(p->launch_time), p->id);
 	if (i == 1)
-		printf("%2ld %d is eating\n", (reset_time() - p->launch_time), p->id);
+		printf("%ld %d is eating\n", ft_actual_time(p->launch_time), p->id);
 	if (i == 2)
-		printf("%2ld %d is sleeping\n", (reset_time() - p->launch_time), p->id);
+		printf("%ld %d is sleeping\n", ft_actual_time(p->launch_time), p->id);
 	if (i == 3)
-		printf("%2ld %d is thinking\n", (reset_time() - p->launch_time), p->id);
+		printf("%ld %d is thinking\n", ft_actual_time(p->launch_time), p->id);
 	if (i == 4)
-		printf("%2ld %d died\n", (reset_time() - p->launch_time), p->id);
+		printf("%ld %d died\n", ft_actual_time(p->launch_time), p->id);
 	pthread_mutex_unlock(p->aff);
 }
 

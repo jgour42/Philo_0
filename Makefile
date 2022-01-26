@@ -15,7 +15,7 @@ BONUS	= philo_bonus
 SRCS	= $(addprefix $(SRC_DIR)/, philo.c \
 				tools.c exit.c check.c \
 				eating.c sleeping.c thinking.c \
-				loop.c)
+				loop.c init.c)
 
 BONS	= $(addprefix $(BON_DIR)/, )
 
@@ -92,14 +92,14 @@ re: fclean all
 
 test: all
 	@ echo "\n\n\n\n\n\n\\n\n"
-	@ echo "$(YELLOW)\ntest 2 500 100 75 3\n$(NO_COLOR)"
-#	@ valgrind --tool=helgrind ./philo 10 500 100 75 3
-	@ ./philo 10 500 100 75 3
+	@ echo "$(YELLOW)\ntest 2 150 100 75 3\n$(NO_COLOR)"
+	@ valgrind --tool=helgrind ./philo 2 150 100 75 3
+#	@ ./philo 2 150 100 20 3
 
 un: all
 	@ echo "\n\n\n\n\n\n\\n\n"
-	@ echo "$(YELLOW)\ntest 1 500 50 75 2\n$(NO_COLOR)"
+	@ echo "$(YELLOW)\ntest invalid param\n$(NO_COLOR)"
 
-	@ valgrind --tool=helgrind -s ./philo 1 500 50 75 2
+	@ valgrind --tool=helgrind -s ./philo hg 500 50 75 2
 
 .PHONY: all clean bonus fclean re .c.o
