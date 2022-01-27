@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 09:06:56 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/26 17:38:38 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/27 17:24:01 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,19 @@
 void	ft_exit_parsing(t_master *m, int c)
 {
 	if (m->tab_p != 0)
+	{
+//		if (m->tab_p[0].aff)
+//			pthread_mutex_destroy(&m->aff);
+//		if (m->tab_p[0].eat_count)
+//			pthread_mutex_destroy(&m->eat_count);
+//		if (m->tab_p[0].end)
+//			pthread_mutex_destroy(&m->end);
+//		if (m->tab_p[0].start)
+//			pthread_mutex_destroy(&m->start);
+//		if (m->tab_p[0].la_eat)
+//			pthread_mutex_destroy(&m->la_eat);
 		free(m->tab_p);
+	}
 	if (m->tab_f != 0)
 		free(m->tab_f);
 	if (c >= 2 && c != 1)
@@ -60,6 +72,13 @@ void	ft_exit(t_master *m)
 	pthread_mutex_destroy(&m->aff);
 	pthread_mutex_destroy(&m->eat_count);
 	pthread_mutex_destroy(&m->la_eat);
+//	i = -1;
+//	while (i++ < m->nb)
+//	{
+//		pthread_mutex_destroy(&m->tab_f[i].fork);
+//	}
+
+
 	
 	exit (0);
 }

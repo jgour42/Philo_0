@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/19 09:24:59 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/26 15:59:10 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/27 18:17:10 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,7 @@ void	ft_eating(t_philo *philo)
 	philo->last_eat = ft_reset_time();
 	pthread_mutex_unlock(philo->la_eat);
 	pthread_mutex_unlock(philo->eat_count);
+
+	pthread_mutex_unlock(&philo->tab[0].fork);
+	pthread_mutex_unlock(&philo->tab[1].fork);
 }

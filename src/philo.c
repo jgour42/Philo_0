@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:17 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/26 17:41:26 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/27 17:30:51 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ int	main(int argc, char **argv)
 		return (0);
 	}
 	i = ft_init(argc, argv, &master);
-	printf("i = %d\n", i);
 	if (i)
 	{
 		printf("Error\nargument or malloc error\n");
@@ -38,6 +37,9 @@ printf("precreaton thread\n");
 printf("\nmain   = %p\nthread = %p\n\n", &master.aff, master.tab_p[0].aff);
 printf("\nmain   = %p\nthread = %p\n\n", &master.eat_count, master.tab_p[0].eat_count);
 printf("\nmain   = %p\nthread = %p\n\n", &master.start, master.tab_p[0].start);
+printf("\nmain   = %p\nthread = %p\n\n", &master.end, master.tab_p[0].end);
+printf("\nmain   = %p\nthread = %p\n\n", &master.la_eat, master.tab_p[0].la_eat);
+
 
 
 	pthread_mutex_lock(&master.start);
@@ -46,7 +48,6 @@ printf("\nmain   = %p\nthread = %p\n\n", &master.start, master.tab_p[0].start);
 		ret = pthread_create(&master.tab_p[i].thread, NULL, ft_enter_thread, &master.tab_p[i]);
 		if (ret != 0)
 		{
-			printf("\n\nrip\n\n");
 			pthread_mutex_unlock(&master.start);
 			ft_exit(&master);
 		}
@@ -59,7 +60,7 @@ printf("\nmain   = %p\nthread = %p\n\n", &master.start, master.tab_p[0].start);
 		if (i == master.nb)
 			i = 0;
 
-		ft_check_alive(&master))
+		ft_check_alive(&master);
 		if (ft_check_eat(&master))
 			ft_exit(&master);
 		//usleep(10);

@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 11:52:12 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/26 17:24:23 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/27 17:20:53 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	ft_check_alive(t_master *m)
 			if (ft_reset_time() - m->tab_p[i].last_eat> m->tab_p[i].time_die)
 			{
 				pthread_mutex_unlock(&m->la_eat);
-				ft_print_philo(&m->tab_p[i], 4);
+				ft_lock_death(m, &m->tab_p[i]);
 				ft_exit(m);
 			}
 		}

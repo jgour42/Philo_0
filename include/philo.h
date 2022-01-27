@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:18 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/26 17:35:41 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/27 18:10:58 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ typedef struct s_philo
 	int				time_sleep;
 	int				id;
 	int				nb_eat;
-	t_fork			*tab_f;
-//t_fork			tab[2];
+//	t_fork			*tab_f;
+	t_fork			tab[2];
 	pthread_mutex_t	*aff;
 	pthread_mutex_t	*eat_count;
 	pthread_mutex_t	*end;
@@ -77,14 +77,16 @@ int	ft_check_eat(t_master *m);
 int	ft_check_end(t_philo *p);
 int	ft_eating_mute(t_philo *p, t_master *m, pthread_mutex_t	*eat_count);
 int	ft_init(int argc, char **argv, t_master *m);
+int	ft_print_philo(t_philo *p, int i);
 void	ft_eating(t_philo *philo);
 void	ft_exit(t_master *m);
 void	ft_exit_parsing(t_master *m, int c);
-void	ft_print_philo(t_philo *p, int i);
+void	ft_lock_death(t_master *m, t_philo *p);
 void	ft_sleeping(t_philo *philo);
+void	ft_taking(t_philo *p);
 void	ft_thinking(t_philo *philo);
 void	*ft_enter_thread(void *d);
-long int	ft_actual_time(long int launch);
+long int	ft_time(long int launch);
 long int	ft_reset_time(void);
 
 #endif

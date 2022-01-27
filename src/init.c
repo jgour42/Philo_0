@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/26 17:35:05 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/26 17:35:14 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/27 18:08:43 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	ft_init_mutex(t_master *m)
 {
 	int	i;
-
+	
 	if (pthread_mutex_init(&m->aff, NULL))
 		return (2);
 	if (pthread_mutex_init(&m->eat_count, NULL))
@@ -41,9 +41,33 @@ int	ft_init_mutex(t_master *m)
 
 int	ft_init_fork(t_master *m)
 {
+	int	i;
+
+	i = 0;
 	m->tab_f = malloc(sizeof(t_fork) * m->nb);
 	if (m->tab_f == 0)
 		return (1);
+	while (i < m->nb)
+	{
+		if (pthread_mutex_init(&m->tab_f[i].fork, NULL))
+			return (1);
+		i++;
+	}
+	i = 0;
+	while (i < m->nb)
+	{
+		if (i == m->nb - 1)
+		{
+			m->tab_p[i].tab[0] = m->tab_f[i];
+			m->tab_p[i].tab[1] = m->tab_f[0];
+		}
+		else
+		{
+			m->tab_p[i].tab[0] = m->tab_f[i];
+			m->tab_p[i].tab[1] = m->tab_f[i + 1];
+		}
+		i++;
+	}
 	return (0);
 }
 
@@ -56,7 +80,6 @@ int	ft_init_philo(char **argv, t_philo *p, int i, t_fork *f)
 	p->time_eat = ft_atoi_philo(argv[3]);
 	p->time_sleep = ft_atoi_philo(argv[4]);
 	p->last_eat = 0;
-	p->tab_f = f;
 	if (p->time_die < 0 || p->time_eat < 0)
 		return (1);
 	if (p->time_sleep < 0)
