@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:17 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/27 17:30:51 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/28 17:46:02 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ printf("\nmain   = %p\nthread = %p\n\n", &master.start, master.tab_p[0].start);
 printf("\nmain   = %p\nthread = %p\n\n", &master.end, master.tab_p[0].end);
 printf("\nmain   = %p\nthread = %p\n\n", &master.la_eat, master.tab_p[0].la_eat);
 
+//printf("\nmain_f   = %p\nthread_f = %p\n\n", &master.tab_f[0].fork, master.tab_p[0].fork_1);
+//printf("\nmain_f   = %p\nthread_f = %p\n\n", &master.tab_f[1].fork, master.tab_p[0].fork_2);
 
 
 	pthread_mutex_lock(&master.start);

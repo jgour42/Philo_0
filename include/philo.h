@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:18 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/27 18:10:58 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/28 15:11:34 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ typedef struct s_philo
 	int				time_sleep;
 	int				id;
 	int				nb_eat;
-//	t_fork			*tab_f;
-	t_fork			tab[2];
+	pthread_mutex_t	*fork_1;
+	pthread_mutex_t	*fork_2;
 	pthread_mutex_t	*aff;
 	pthread_mutex_t	*eat_count;
 	pthread_mutex_t	*end;

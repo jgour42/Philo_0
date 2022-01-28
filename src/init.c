@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/26 17:35:05 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/27 18:08:43 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/28 18:22:24 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	ft_init_mutex(t_master *m)
 		m->tab_p[i].eat_count = &m->eat_count;
 		m->tab_p[i].end = &m->end;
 		m->tab_p[i].start = &m->start;
-		m->tab_p[i].la_eat = &m->la_eat;
+		m->tab_p[i].la_eat = &m->la_eat;		
 		i++;
 	}
 	return (0);
@@ -58,13 +58,20 @@ int	ft_init_fork(t_master *m)
 	{
 		if (i == m->nb - 1)
 		{
-			m->tab_p[i].tab[0] = m->tab_f[i];
-			m->tab_p[i].tab[1] = m->tab_f[0];
+	//		printf("last= %d\n", i);
+			m->tab_p[i].fork_1 = &m->tab_f[i].fork;
+			m->tab_p[i].fork_2 = &m->tab_f[0].fork;
+	//		printf("main_f = %p\nphil_f = %p\n", &m->tab_f[i].fork, m->tab_p[i].fork_1);
+	//		printf("main_f = %p\nphil_f = %p\n", &m->tab_f[0].fork, m->tab_p[i].fork_2);
+
 		}
 		else
 		{
-			m->tab_p[i].tab[0] = m->tab_f[i];
-			m->tab_p[i].tab[1] = m->tab_f[i + 1];
+	//		printf("autre = %d\n", i);
+			m->tab_p[i].fork_1 = &m->tab_f[i].fork;
+			m->tab_p[i].fork_2 = &m->tab_f[i + 1].fork;
+	//		printf("main_f = %p\nphil_f = %p\n", &m->tab_f[i].fork, m->tab_p[i].fork_1);
+	//		printf("main_f = %p\nphil_f = %p\n", &m->tab_f[i + 1].fork, m->tab_p[i].fork_2);
 		}
 		i++;
 	}
@@ -74,7 +81,7 @@ int	ft_init_fork(t_master *m)
 int	ft_init_philo(char **argv, t_philo *p, int i, t_fork *f)
 {
 	p->nb_eat = 0;
-	p->id = i;
+	p->id = i + 1;
 	p->status = 0;
 	p->time_die = ft_atoi_philo(argv[2]);
 	p->time_eat = ft_atoi_philo(argv[3]);

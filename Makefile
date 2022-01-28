@@ -31,7 +31,7 @@ OBJECTB	= ${BONS:.c=.o}
 
 CC		= clang
 
-FLAG	= -Wall -Wextra -Werror 
+FLAG	= -Wall -Wextra -Werror
 #-fsanitize=pthread
 
 INCLUDE	= -I include/
@@ -93,7 +93,7 @@ re: fclean all
 test: all
 	@ echo "\n\n\n\n\n\n\\n\n"
 	@ echo "$(YELLOW)\ntest 10 160 150 55 3\n$(NO_COLOR)"
-	@ valgrind --tool=helgrind ./philo 5 15000 100 75 3
+	@ valgrind --tool=helgrind ./philo 3 50000 100 100 2
 #	@ ./philo 4 150 50 75 10
 
 un: all

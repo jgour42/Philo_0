@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 09:06:56 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/27 17:24:01 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/01/28 18:30:12 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,10 @@ void	ft_exit(t_master *m)
 		i++;
 	}
 	pthread_mutex_unlock(&m->end);
+	if (m->nb == 1)
+	{
+		pthread_mutex_unlock(m->tab_p[0].fork_2);
+	}
 	i = 0;
 	while (i < m->nb)
 	{
@@ -65,18 +69,18 @@ void	ft_exit(t_master *m)
 
 	if (m->tab_p != 0)
 		free(m->tab_p);
-	if (m->tab_f != 0)
-		free(m->tab_f);
 	pthread_mutex_destroy(&m->start);
 	pthread_mutex_destroy(&m->end);
 	pthread_mutex_destroy(&m->aff);
 	pthread_mutex_destroy(&m->eat_count);
 	pthread_mutex_destroy(&m->la_eat);
-//	i = -1;
-//	while (i++ < m->nb)
-//	{
-//		pthread_mutex_destroy(&m->tab_f[i].fork);
-//	}
+	i = -1;
+	while (++i < m->nb)
+	{
+		pthread_mutex_destroy(&m->tab_f[i].fork);
+	}
+	if (m->tab_f != 0)
+		free(m->tab_f);
 
 
 	
