@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 09:06:56 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/28 18:30:12 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 09:31:26 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,10 +56,6 @@ void	ft_exit(t_master *m)
 		i++;
 	}
 	pthread_mutex_unlock(&m->end);
-	if (m->nb == 1)
-	{
-		pthread_mutex_unlock(m->tab_p[0].fork_2);
-	}
 	i = 0;
 	while (i < m->nb)
 	{

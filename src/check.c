@@ -6,11 +6,36 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 11:52:12 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/28 17:46:09 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 09:15:26 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+size_t	ft_strlen(char *s)
+{
+	size_t	t;
+
+	t = 0;
+	while (s[t])
+		t++;
+	return (t);
+}
+
+int	ft_check_arg(int argc, char **argv)
+{
+	int	i;
+
+	i = 0;
+	while (++i < argc)
+	{
+		if (ft_strlen(argv[i]) > 10)
+			return (1);
+		if (ft_atoi_philo(argv[i]) <= 0 || ft_atoi_philo(argv[i]) > 2147483647)
+			return (1);
+	}
+	return (0);
+}
 
 int	ft_check_end(t_philo *p)
 {

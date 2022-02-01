@@ -15,7 +15,8 @@ BONUS	= philo_bonus
 SRCS	= $(addprefix $(SRC_DIR)/, philo.c \
 				tools.c exit.c check.c \
 				eating.c sleeping.c thinking.c \
-				loop.c init.c taking.c)
+				loop.c init.c taking.c \
+				alone.c)
 
 BONS	= $(addprefix $(BON_DIR)/, )
 

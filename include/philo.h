@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:18 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/28 15:11:34 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 09:20:49 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,13 +71,15 @@ typedef struct s_master
 	t_muted	muted;
 }				t_master;
 
-int	ft_atoi_philo(const char *str);
+long	ft_atoi_philo(const char *str);
 int	ft_check_alive(t_master *m);
+int	ft_check_arg(int argc, char **argv);
 int	ft_check_eat(t_master *m);
 int	ft_check_end(t_philo *p);
 int	ft_eating_mute(t_philo *p, t_master *m, pthread_mutex_t	*eat_count);
 int	ft_init(int argc, char **argv, t_master *m);
 int	ft_print_philo(t_philo *p, int i);
+void	*ft_alone(void *d);
 void	ft_eating(t_philo *philo);
 void	ft_exit(t_master *m);
 void	ft_exit_parsing(t_master *m, int c);

@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/19 09:24:59 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/28 18:01:14 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 09:33:07 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,4 +25,5 @@ void	ft_eating(t_philo *philo)
 
 	pthread_mutex_unlock(philo->fork_1);
 	pthread_mutex_unlock(philo->fork_2);
+	usleep(150);
 }

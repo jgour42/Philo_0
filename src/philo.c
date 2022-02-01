@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2021/12/17 16:41:17 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/28 17:46:02 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 09:21:41 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	main(int argc, char **argv)
 	int			i;
 	int			ret;
 
-	if (argc < 5 || argc > 6)
+	if (argc < 5 || argc > 6 || ft_check_arg(argc, argv))
 	{
 		printf("Error\n[nb_philo] [time_die] [time_eat]");
 		printf("[time_sleep] (nb_philo_must_eat)\n");
@@ -45,7 +45,7 @@ printf("\nmain   = %p\nthread = %p\n\n", &master.la_eat, master.tab_p[0].la_eat)
 
 
 	pthread_mutex_lock(&master.start);
-	while (i < master.nb)
+	while (i < master.nb && master.nb > 1)
 	{
 		ret = pthread_create(&master.tab_p[i].thread, NULL, ft_enter_thread, &master.tab_p[i]);
 		if (ret != 0)
@@ -54,6 +54,15 @@ printf("\nmain   = %p\nthread = %p\n\n", &master.la_eat, master.tab_p[0].la_eat)
 			ft_exit(&master);
 		}
 		i++;
+	}
+	if (master.nb == 1)
+	{
+		ret = pthread_create(&master.tab_p[i].thread, NULL, ft_alone, &master.tab_p[i]);
+		if (ret != 0)
+		{
+			pthread_mutex_unlock(&master.start);
+			ft_exit(&master);
+		}
 	}
 	pthread_mutex_unlock(&master.start);
 
