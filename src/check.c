@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/20 11:52:12 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/02/01 09:15:26 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 09:49:45 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	ft_check_end(t_philo *p)
 int	ft_check_alive(t_master *m)
 {
 	int	i;
-	int res;
+	int	res;
 
 	i = 0;
 	res = 0;
@@ -61,7 +61,7 @@ int	ft_check_alive(t_master *m)
 	{
 		if (m->tab_p[i].last_eat)
 		{
-			if (ft_reset_time() - m->tab_p[i].last_eat> m->tab_p[i].time_die)
+			if (ft_reset_time() - m->tab_p[i].last_eat > m->tab_p[i].time_die)
 			{
 				pthread_mutex_unlock(&m->la_eat);
 				ft_lock_death(m, &m->tab_p[i]);

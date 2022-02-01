@@ -6,7 +6,7 @@
 /*   By: jgourlin <jgourlin@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/01/10 11:18:49 by jgourlin          #+#    #+#             */
-/*   Updated: 2022/01/28 17:46:05 by jgourlin         ###   ########.fr       */
+/*   Updated: 2022/02/01 10:08:18 by jgourlin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ long int	ft_time(long int launch)
 	return (ft_reset_time() - launch);
 }
 
-long int    ft_reset_time(void)
+long int	ft_reset_time(void)
 {
 	t_time		time;
 	long int	tmp;
@@ -47,15 +47,12 @@ void	ft_lock_death(t_master *m, t_philo *p)
 
 int	ft_print_philo(t_philo *p, int i)
 {
-
 	pthread_mutex_lock(p->aff);
-
 	if (ft_check_end(p))
 	{
 		pthread_mutex_unlock(p->aff);
-		return(0);
+		return (0);
 	}
-
 	if (i == 0)
 		printf("%ld %d has taken a fork\n", ft_time(p->launch_time), p->id);
 	if (i == 1)
@@ -66,12 +63,11 @@ int	ft_print_philo(t_philo *p, int i)
 		printf("%ld %d is thinking\n", ft_time(p->launch_time), p->id);
 	if (i == 4)
 		printf("%ld %d has taken a fork\n", ft_time(p->launch_time), p->id);
-		
 	pthread_mutex_unlock(p->aff);
-	return(0);
+	return (0);
 }
 
-int	ft_atoi_philo(const char *str)
+long	ft_atoi_philo(const char *str)
 {
 	int	i;
 	int	res;
